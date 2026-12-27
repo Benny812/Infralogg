@@ -1,0 +1,1298 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+/* CSS-variabler */
+:root {
+  --page-background-color: #510e0e;
+  --viewer-background-color: #bebebe;
+  --toolbar-background-color: #8e0000;
+  --panel-background-color: #dedede;
+  --text-color: #fff;
+  --secondary-text-color: #888;
+  --toolbar-status-color: #ddd;
+  --panel-text-color: #172033;
+  --panel-secondary-text-color: #566176;
+  --panel-muted-text-color: #68748a;
+  --panel-value-name-color: #46536b;
+  --border-color: #cbd2e1;
+  --panel-divider-color: #d7dce7;
+  --panel-group-divider-color: #a0a8b5;
+  --subtle-divider-color: #edf0f5;
+  --button-background-color: #500000;
+  --button-border-color: #370000;
+  --selected-element-background-color: #500000;
+  --selection-highlight-color: #e32cda;
+  --focus-light: #fff;
+  --focus-dark: #171717;
+  --section-selected-color: #e32cda;
+  --distance-mode: #2563eb;
+  --elevation-mode: #9333ea;
+  --slope-mode: #c2540a;
+  --polygon-mode: #15803d;
+  --surface-mode: #0e7490;
+  --measurement-color: #007b86;
+  --section-hover-color: #2586ed;
+  --section-hover-opacity: 0.2;
+  --section-hover-outline-color: #0856aa;
+  --section-hover-outline-width: 2px;
+  --section-line-width: 3px;
+  --section-contour-color: #8e0000;
+  --section-contour-width: 2px;
+  --section-point-size: 10px;
+  --surface-outer-boundary-color: #ff00ea;
+  --surface-inner-boundary-color: #ed7100;
+  --surface-fill-color: var(--surface-outer-boundary-color);
+  --surface-fill-opacity: 0.15;
+  --surface-boundary-width: 4px;
+  --snap-color: #00833e;
+  --inherited-value-color: #7251a3;
+  --error-color: #a4262c;
+  --data-set-background-color: #fff;
+  --grid-color: #b2b2b2;
+  --grid-color-10m: #ababab;
+  --grid-color-100m: #929292;
+  --grid-axis-x-color: #d33434;
+  --grid-axis-y-color: #269449;
+  --dxf-default-color: #555555;
+  --active-tool-shadow: inset 0 -3px #d80000;
+  --control-radius: 4px;
+  --card-radius: 6px;
+  --ui-font-size: 0.875rem;
+  --secondary-font-size: 0.75rem;
+  --heading-font-size: 1.125rem;
+}
+
+/* Grundläggande sidlayout */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: system-ui, sans-serif;
+  background: var(--page-background-color);
+  color: var(--text-color);
+  overflow: hidden;
+}
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+}
+#app:has(> #start-page:not([hidden])) {
+  background: var(--page-background-color) url('/tin.svg') center / 780px 540px repeat;
+}
+
+/* Verktygsfält */
+#start-page:not([hidden]) {
+  --start-card-opacity: 90%;
+  margin: auto;
+  width: min(100%, 34rem);
+  max-height: 100%;
+  overflow: auto;
+  padding: 1.25rem;
+}
+#start-page header {
+  background-color: color-mix(in srgb, var(--data-set-background-color) var(--start-card-opacity), transparent);
+}
+#start-page section {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: color-mix(in srgb, var(--panel-background-color) var(--start-card-opacity), transparent);
+  color: var(--panel-text-color);
+  line-height: 1.5;
+}
+#start-title {
+  overflow-wrap: anywhere;
+}
+#start-page a {
+  color: inherit;
+}
+header {
+  padding: 0.75rem 1rem;
+  background: var(--data-set-background-color);
+  color: var(--toolbar-background-color);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+header h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+#viewer-menu {
+  position: absolute;
+  z-index: 4;
+  top: 0.75rem;
+  left: 0.75rem;
+  max-width: calc(100% - 1.5rem);
+}
+#viewer-menu summary {
+  width: fit-content;
+  padding: 0.4rem 0.8rem;
+  background: var(--button-background-color);
+  border: 1px solid var(--button-border-color);
+  border-radius: var(--control-radius);
+  color: var(--text-color);
+  cursor: pointer;
+}
+#viewer-menu .viewer-tools {
+  margin-top: 0.4rem;
+  padding: 0.75rem;
+  display: grid;
+  background: var(--panel-background-color);
+  color: var(--panel-text-color);
+  width: min(19rem, 100vw - 1.5rem);
+  max-height: calc(100dvh - 9rem);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+#viewer-menu [role='group'] {
+  display: grid;
+  min-width: 0;
+  gap: 0.5rem;
+}
+#viewer-menu hr {
+  border: 0;
+  border-top: 1px solid var(--panel-group-divider-color);
+  margin-block: 0.25rem;
+}
+#viewer-menu button {
+  min-height: 44px;
+  text-align: left;
+  background: var(--button-background-color);
+}
+/* Allow 19rem for normal content above the 9rem or 12rem reserve. */
+@media (max-height: 28rem), (max-width: 25rem) and (max-height: 31rem) {
+  #viewer-menu .viewer-tools,
+  #viewer-menu [role='group'] {
+    gap: 0.1875rem;
+  }
+  #viewer-menu .viewer-tools {
+    padding: 0.25rem;
+    line-height: 1.15;
+  }
+  #viewer-menu hr {
+    margin: 0;
+  }
+}
+@media (max-width: 25rem) {
+  /* The application menu and the exit button can share the same column. */
+  #workspace:has(#measure-actions [aria-pressed='true']:enabled) #viewer-menu .viewer-tools {
+    max-height: calc(100dvh - 12rem);
+  }
+}
+#dxf-file-name {
+  overflow-wrap: anywhere;
+}
+#dxf-file-name[title]:not([title=''])::after {
+  content: attr(title);
+  display: block;
+  white-space: pre-line;
+}
+#dxf-coordinate-control {
+  flex-direction: column;
+  align-items: stretch;
+}
+.side-panel:not(.app-info) {
+  scroll-padding-top: 4rem;
+}
+.side-panel:not(.app-info) .panel-heading {
+  position: sticky;
+  top: calc(-1 * var(--panel-inset));
+  z-index: 1;
+  align-items: center;
+  background: var(--panel-background-color);
+}
+.side-panel .panel-heading h2 {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.side-panel .panel-heading button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.symbol-definitions {
+  position: absolute;
+}
+button:has(> .button-symbol) {
+  position: relative;
+}
+.button-symbol {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  pointer-events: none;
+}
+/* Preserve the original step button metrics across system fonts. */
+#section-down::before,
+#section-up::before {
+  content: '−';
+  visibility: hidden;
+}
+#section-up::before {
+  content: '+';
+}
+#section-display label:has(:checked) {
+  font-weight: 700;
+}
+.section-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-block: 0.5rem;
+}
+.section-row :is(input, select) {
+  flex: 1;
+  min-width: 0;
+  padding: 0.4rem;
+  font: inherit;
+}
+#section-list button {
+  text-align: left;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+#section-offset-note {
+  font-size: var(--ui-font-size);
+  color: var(--panel-secondary-text-color);
+}
+#section-summary,
+#section-datum {
+  overflow-wrap: anywhere;
+}
+#dxf-coordinate-mode,
+#section-step {
+  width: 100%;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--button-border-color);
+  border-radius: var(--control-radius);
+  background: var(--button-background-color);
+  color: var(--text-color);
+  font: inherit;
+}
+#status {
+  color: var(--panel-text-color);
+  font-size: 0.85rem;
+}
+#load-status {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  color: var(--panel-secondary-text-color);
+  font-size: var(--secondary-font-size);
+}
+
+/* 3D-visare */
+#workspace:not([hidden]) {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+#canvas-container {
+  container-type: inline-size;
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#section-view-info {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 5.2rem;
+  max-width: min(30rem, 100% - 1.5rem);
+  padding: 0.35rem 0.55rem;
+  border-radius: var(--control-radius);
+  background: color-mix(
+    in srgb,
+    var(--panel-background-color) 88%,
+    transparent
+  );
+  color: var(--panel-text-color);
+  font-size: var(--secondary-font-size);
+  pointer-events: none;
+}
+#section-view-info span {
+  display: block;
+}
+#section-view-info summary {
+  cursor: pointer;
+  pointer-events: auto;
+}
+@media (max-height: 640px) {
+  #section-view-info {
+    font-size: 0.6875rem;
+    padding: 0.15rem 0.35rem;
+  }
+  #section-view-info[open] {
+    z-index: 2;
+  }
+}
+.viewer-credit {
+  position: absolute;
+  left: 12px;
+  bottom: 4px;
+  padding: 1px 5px;
+  border-radius: var(--control-radius);
+  background: var(--panel-background-color);
+  font-size: var(--secondary-font-size);
+  color: var(--panel-text-color);
+  pointer-events: none;
+}
+.viewer-credit a {
+  color: inherit;
+  pointer-events: auto;
+}
+
+.viewer-tools,
+.tool-panel {
+  --viewer-button-background: var(--button-background-color);
+  --viewer-button-border: var(--button-border-color);
+  --viewer-button-text: var(--text-color);
+}
+.viewer-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+:is(.viewer-tools, .tool-panel) button {
+  pointer-events: auto;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--viewer-button-border);
+  border-radius: var(--control-radius);
+  background: var(--viewer-button-background);
+  color: var(--viewer-button-text);
+  box-shadow: var(--tool-state-shadow, none);
+  font: inherit;
+  cursor: pointer;
+}
+/* Reserve the original label width in the current system font. */
+#plan-view-toggle::before {
+  content: 'Planvy';
+  display: block;
+  height: 0;
+  visibility: hidden;
+}
+/* Keep the dark outer focus ring around the shared white outline. */
+.constant-appearance:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 1px solid var(--focus-dark);
+  border-radius: calc(var(--control-radius) + 3px);
+  pointer-events: none;
+}
+:is(.viewer-tools, .tool-panel) button:enabled:hover {
+  filter: brightness(1.08);
+}
+:is(.viewer-tools, .tool-panel) button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.tool-panel {
+  accent-color: var(--toolbar-background-color);
+}
+.tool-panel h3 {
+  border-top: 1px solid var(--panel-group-divider-color);
+  padding-top: 0.75rem;
+  margin-top: 0.75rem;
+  font-size: 1rem;
+}
+.tool-panel h3 + .info-list {
+  margin-top: 0.5rem;
+}
+.tool-panel label:where(:not([hidden])) {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  font-size: var(--ui-font-size);
+}
+#section-display {
+  margin-block: 0.75rem;
+  min-width: 0;
+  border: 0;
+}
+#section-display legend {
+  font-weight: 700;
+}
+#section-display label + p,
+#snap-reference {
+  color: var(--panel-secondary-text-color);
+  margin-left: 1.35rem;
+}
+#snap-options {
+  margin-top: 0.5rem;
+  border: 0;
+  min-width: 0;
+  margin-bottom: 0.5rem;
+}
+#snap-options legend {
+  font-weight: 700;
+}
+#snap-panel label:has(input:disabled) {
+  color: var(--panel-secondary-text-color);
+}
+.measurement-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.measurement-label {
+  padding: 0.2rem 0.45rem;
+  border-radius: var(--control-radius);
+  background: var(--measurement-color);
+  color: var(--text-color);
+  font:
+    600 0.85rem system-ui,
+    sans-serif;
+  white-space: nowrap;
+}
+.measurement-label.result-anchor {
+  padding: 0;
+  background: transparent;
+  translate: 0 -12px;
+}
+.result-anchor button,
+.result-actions button {
+  pointer-events: auto;
+  touch-action: manipulation;
+  cursor: pointer;
+  font: inherit;
+  color: var(--text-color);
+  background: var(--result-color);
+  border: 1px solid var(--text-color);
+  border-radius: var(--control-radius);
+  min-height: 30px;
+  padding: 0.25rem 0.5rem;
+}
+.result-anchor button:focus-visible {
+  outline: 2px solid var(--panel-text-color);
+}
+/* Keep the visible button and its hit area identical. */
+@media (pointer: coarse) {
+  .result-anchor button {
+    min-height: 36px;
+  }
+}
+.result-popup {
+  position: absolute;
+  z-index: 2147483647;
+  width: min(21rem, 100% - 12px);
+  max-height: min(22rem, 100% - 10rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+  background: var(--panel-background-color);
+  color: var(--panel-text-color);
+  font-size: var(--ui-font-size);
+  padding: 0 0.5rem 0.25rem;
+  border: 2px solid var(--result-color);
+  border-radius: var(--card-radius);
+}
+.result-actions {
+  display: flex;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  background: var(--panel-background-color);
+  padding-block: 0.25rem;
+}
+.result-actions button,
+.result-row button {
+  min-height: 44px;
+}
+.result-actions button {
+  background: var(--button-background-color);
+}
+.result-row {
+  border-left: 5px solid var(--result-color);
+  background: var(--data-set-background-color);
+  padding-inline: 0.5rem;
+  margin-block: 0.4rem;
+  font-size: var(--ui-font-size);
+  overflow-wrap: anywhere;
+}
+.result-row summary {
+  cursor: pointer;
+  padding-block: 0.75rem;
+  min-height: 44px;
+  font-weight: 600;
+}
+.result-row[open] {
+  padding-bottom: 0.5rem;
+}
+.section-hover-point {
+  position: absolute;
+  pointer-events: none;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--text-color);
+  border-radius: 50%;
+  background: var(--section-hover-color);
+  box-shadow: 0 0 0 1px var(--section-hover-outline-color);
+}
+.section-hover-point .measurement-label {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  background: var(--section-hover-outline-color);
+}
+.section-hover-point.flip span {
+  left: auto;
+  right: 14px;
+}
+.section-hover-point.below span {
+  bottom: auto;
+  top: 12px;
+}
+.snap-marker {
+  position: absolute;
+  pointer-events: none;
+  color: var(--snap-color);
+  font:
+    bold 24px/1 system-ui,
+    sans-serif;
+  /* The green fill covers the inner half of the 2px stroke. */
+  -webkit-text-stroke: 2px var(--text-color);
+  paint-order: stroke fill;
+  transform: translate(-50%, -50%);
+}
+.snap-marker::after {
+  -webkit-text-stroke: 0;
+  content: attr(data-label);
+  position: absolute;
+  left: 100%;
+  bottom: 100%;
+  padding: 0.2rem 0.4rem;
+  background: var(--text-color);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  border-radius: var(--control-radius);
+}
+.snap-marker.flip::after {
+  left: auto;
+  right: 100%;
+}
+#distance-hint {
+  font-weight: 600;
+  color: var(--button-background-color);
+}
+.tool-panel > button {
+  margin-top: 0.75rem;
+  width: 100%;
+}
+
+/* Högerpanel */
+.side-panel {
+  --panel-inset: 1rem;
+  position: absolute;
+  inset: 4.5rem 0 5.25rem auto;
+  z-index: 3;
+  width: clamp(300px, 30vw, 430px);
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--panel-background-color);
+  color: var(--panel-text-color);
+  border-left: 1px solid var(--border-color);
+  padding: var(--panel-inset) 1rem;
+}
+.side-panel h2 {
+  font-size: var(--heading-font-size);
+  margin-bottom: 0.75rem;
+}
+.side-panel.app-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: text;
+  overflow-wrap: anywhere;
+}
+.app-info .panel-heading {
+  flex: none;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+.app-info-content {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  line-height: 1.5;
+  font-size: 0.9375rem;
+  padding-right: 0.375rem;
+}
+.app-info-content a {
+  color: var(--button-background-color);
+}
+.app-info-content :is(p, li) {
+  margin-top: 0.5rem;
+}
+#app-components {
+  list-style: none;
+}
+#app-components small {
+  display: block;
+  color: var(--panel-secondary-text-color);
+}
+.model-card {
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+  background: var(--data-set-background-color);
+  border-radius: var(--card-radius);
+  font-size: var(--ui-font-size);
+}
+.model-card > div + div {
+  display: grid;
+  grid-template-columns: 39% minmax(0, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.375rem;
+}
+.model-card dt, #model-info-panel small, #model-info-panel em {
+  color: var(--panel-secondary-text-color);
+}
+.model-card dd {
+  white-space: pre-wrap;
+}
+.model-card > div:first-child dd {
+  font-size: var(--heading-font-size);
+  font-weight: 700;
+}
+#model-info-panel .info-list {
+  padding: 0.625rem;
+  margin-bottom: 0.75rem;
+  background: var(--data-set-background-color);
+  border-radius: var(--card-radius);
+}
+#model-info-panel .info-list > div {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: 0.25rem 0.5rem;
+}
+#model-info-panel .info-list dt {
+  color: var(--panel-text-color);
+  font-weight: 600;
+}
+#model-info-panel small {
+  display: block;
+  font-size: var(--secondary-font-size);
+  font-weight: 400;
+}
+#model-info-panel dd div + div {
+  border-top: 1px solid var(--panel-divider-color);
+  padding-top: 0.25rem;
+  margin-top: 0.25rem;
+}
+#model-info-panel h3 {
+  margin-top: 0;
+  border: none;
+  padding-top: 0;
+  font-size: var(--ui-font-size);
+}
+.panel-empty {
+  color: var(--panel-secondary-text-color);
+  line-height: 1.5;
+}
+.selected-heading {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+  background: var(--selected-element-background-color);
+  border-radius: var(--card-radius);
+  overflow-wrap: anywhere;
+}
+.selected-heading > span {
+  color: var(--text-color);
+  font-size: var(--secondary-font-size);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.selected-heading strong {
+  font-size: 1rem;
+  color: var(--text-color);
+}
+.selected-heading small {
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+/* Informationsavsnitt */
+.property-section {
+  border-top: 1px solid var(--panel-group-divider-color);
+}
+.property-section > summary {
+  padding: 0.75rem 0;
+  cursor: pointer;
+  font-size: var(--ui-font-size);
+  line-height: 1.25rem;
+  font-weight: 700;
+}
+#property-content {
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+#property-content .section-content {
+  max-height: none;
+  overflow: visible;
+}
+.section-content {
+  padding: 0 0 0.75rem;
+  max-height: 45vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.property-section p {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--panel-secondary-text-color);
+}
+.info-list {
+  display: grid;
+  gap: 0.4rem;
+}
+.info-list > div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 0.8fr) minmax(0, 1.2fr);
+  gap: 0.5rem;
+  /* Keep Klassificeringssystem on one line just above the stacked layout. */
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+.info-list dt {
+  color: var(--panel-secondary-text-color);
+}
+.info-list dd {
+  min-width: 0;
+  white-space: pre-wrap;
+}
+.data-set {
+  margin: 0.45rem 0;
+  border: 1px solid var(--panel-divider-color);
+  border-radius: var(--card-radius);
+  background: var(--data-set-background-color);
+}
+.data-set summary {
+  padding: 0.55rem;
+  cursor: pointer;
+  font-size: 0.83rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.data-set summary span {
+  color: var(--panel-muted-text-color);
+  font-weight: 400;
+}
+.set-id {
+  padding: 0 0.55rem 0.45rem;
+  overflow-wrap: anywhere;
+}
+.value-list {
+  list-style: none;
+  padding: 0 0.55rem 0.55rem;
+}
+.property-row {
+  display: grid;
+  grid-template-columns: minmax(6rem, 0.85fr) minmax(0, 1.15fr);
+  gap: 0.5rem;
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--subtle-divider-color);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.value-name {
+  color: var(--panel-value-name-color);
+}
+.value-data {
+  min-width: 0;
+  white-space: pre-wrap;
+}
+.value-data ul {
+  padding-left: 1rem;
+}
+.value-data small,
+.value-name small {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--panel-muted-text-color);
+  font-size: 0.7rem;
+}
+.origin {
+  color: var(--inherited-value-color) !important;
+}
+.classification-card {
+  padding: 0.55rem;
+  margin: 0.4rem 0;
+  background: var(--data-set-background-color);
+  border: 1px solid var(--panel-divider-color);
+  border-radius: var(--card-radius);
+}
+.surface-card {
+  overflow-wrap: anywhere;
+}
+.surface-card small {
+  display: block;
+  color: var(--panel-secondary-text-color);
+}
+.surface-card h4 {
+  margin: 0.65rem 0 0.35rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--panel-divider-color);
+  font-size: var(--ui-font-size);
+}
+.surface-card dd {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.surface-card .info-list > div {
+  row-gap: 0.1rem;
+}
+.surface-card .surface-note {
+  grid-column: 1 / -1;
+  color: var(--panel-secondary-text-color);
+  font-size: var(--secondary-font-size);
+  line-height: 1.4;
+  text-align: left;
+}
+.surface-card p.surface-note {
+  margin-bottom: 0.5rem;
+}
+.surface-card dt[data-boundary]::before {
+  content: '';
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.3rem;
+  border-radius: 50%;
+  background: var(--surface-outer-boundary-color);
+}
+.surface-card dt[data-boundary='inner']::before {
+  background: var(--surface-inner-boundary-color);
+}
+.panel-note {
+  margin-top: 0.45rem;
+}
+.panel-error {
+  color: var(--error-color) !important;
+}
+
+/* Knappar och interaktiva element */
+#file-input:hover {
+  filter: brightness(1.08);
+}
+:is(.viewer-tools, .tool-panel) button:focus-visible,
+#viewer-menu summary:focus-visible,
+#file-input:focus-visible {
+  outline: 2px solid var(--focus-light);
+  outline-offset: 0;
+  box-shadow: var(--tool-state-shadow, 0 0 transparent), 0 0 0 3px var(--focus-dark);
+  scroll-margin: 3px;
+}
+.viewer-tools button.constant-appearance {
+  position: relative;
+  box-shadow: none;
+}
+/* Keep both rings inside controls flush with a scrolling edge. */
+.side-panel .panel-heading button:focus-visible,
+.side-panel summary:focus-visible {
+  outline: 1px solid var(--focus-dark);
+  outline-offset: -1px;
+  box-shadow: inset 0 0 0 3px var(--focus-light);
+}
+
+/* Responsiv layout för mobil */
+@media (max-width: 380px) {
+  .viewer-tools {
+    gap: 0.25rem;
+    font-size: var(--ui-font-size);
+  }
+  .viewer-tools button {
+    padding-inline: 0.5rem;
+  }
+}
+@media (max-width: 760px) {
+  header {
+    gap: 0.5rem;
+  }
+  #load-status {
+    min-width: 100%;
+  }
+  .side-panel {
+    --panel-inset: 0.75rem;
+    width: 100%;
+    inset: auto 0 5rem;
+    max-height: min(38%, 50% - 6rem);
+    border-left: 0;
+    border-top: 1px solid var(--border-color);
+    padding-inline: 0.75rem;
+  }
+  .section-content {
+    max-height: 30vh;
+  }
+}
+/* Behåll plats för både punktval och paneler i liggande mobilvy. */
+@media (min-width: 520px) and (max-width: 760px) and (max-height: 500px) {
+  .side-panel {
+    inset: 4.5rem 0 5rem auto;
+    width: 17rem;
+    max-height: none;
+  }
+}
+
+/* Viewer controls share one set of buttons across both layouts. */
+#workspace [hidden] {
+  display: none;
+}
+.tool-group,
+#tool-prompt {
+  position: absolute;
+  z-index: 2;
+  gap: 0.375rem;
+  font-size: var(--ui-font-size);
+  pointer-events: none;
+}
+.tool-group button,
+#viewer-menu summary,
+#tool-prompt button {
+  min-height: 44px;
+  padding-inline: 0.625rem;
+}
+#viewer-menu summary {
+  line-height: 1.8;
+}
+.tool-actions,
+.polygon-actions {
+  display: flex;
+  gap: 0.375rem;
+}
+:is(.viewer-tools, .tool-panel) button:enabled:not(:where(.constant-appearance)):is([aria-pressed='true'], [aria-expanded='true']),
+#workspace:has(#measure-actions [aria-pressed='true']:enabled) #measure-toggle:enabled {
+  --tool-state-shadow: var(--active-tool-shadow);
+}
+#view-tools,
+#measure-tools {
+  bottom: 1.75rem;
+}
+#view-tools,
+#object-tools {
+  left: 0.75rem;
+}
+#measure-tools,
+#reference-tools {
+  right: 0.75rem;
+}
+#reference-tools,
+#result-tools {
+  top: 0.75rem;
+}
+#result-tools {
+  right: 13.25rem;
+}
+#object-tools {
+  top: 4rem;
+}
+.compact-toggle {
+  display: none;
+}
+#precision-progress {
+  position: fixed;
+  z-index: 1;
+  translate: -50% -50%;
+  width: 40px;
+  height: 40px;
+  pointer-events: none;
+  border-radius: 50%;
+  border: 2px solid var(--text-color);
+  background: conic-gradient(var(--measurement-color) var(--progress), var(--panel-background-color) 0);
+  box-shadow: 0 0 0 1px var(--panel-text-color);
+}
+#precision-progress::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: var(--panel-background-color);
+}
+#precision-progress[data-phase='active'] {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+#precision-progress[data-phase='active']::before,
+#precision-progress[data-phase='active']::after {
+  content: '';
+  position: absolute;
+  inset: 13px 0;
+  border-radius: 0;
+  background: var(--panel-text-color);
+  box-shadow: 0 0 0 1px var(--text-color);
+}
+#precision-progress[data-phase='active']::after {
+  transform: rotate(90deg);
+}
+.snap-marker {
+  z-index: 2;
+}
+#precision-hint {
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+#tool-prompt {
+  top: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(28rem, 100% - 42rem);
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding: 0.4rem;
+  border-radius: var(--control-radius);
+  color: var(--panel-text-color);
+  background: var(--panel-background-color);
+}
+#tool-prompt:not(
+  :has(#active-measure:not(:empty), #section-hint:not([hidden]))
+),
+#tool-prompt :is(strong, p):empty,
+.measure-status:has(#active-measure:empty) {
+  display: none;
+}
+#active-measure:not(:empty)::after {
+  content: " ·";
+}
+#measure-exit {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.5rem);
+}
+#measure-tools:not(:has(#measure-actions [aria-pressed='true']:enabled)) #measure-exit {
+  display: none;
+}
+/* Leave the exit button reachable below an open panel. */
+#workspace:has(#measure-actions [aria-pressed='true']:enabled) .side-panel {
+  bottom: 8.25rem;
+}
+/* Temporary reading panels use the space between the two tool rows. */
+.side-panel:is(.app-info, #property-panel) {
+  --panel-inset: 0.375rem;
+  left: auto;
+  top: 4rem;
+  bottom: 5rem;
+  max-height: none;
+  width: min(100%, clamp(24rem, 36vw, 30rem));
+}
+#property-panel.side-panel {
+  width: min(100%, clamp(27rem, 40vw, 36rem));
+}
+@media (max-width: 45rem) {
+  #workspace:has(#object-tools:not([hidden])) .side-panel:is(.app-info, #property-panel) {
+    top: 7.25rem;
+  }
+}
+@media (max-width: 23rem) {
+  #property-content :is(.info-list > div, .property-row) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.15rem;
+  }
+}
+/* Keep a scrollable strip below the sticky heading on low screens. */
+@media (max-height: 31.25rem) {
+  .side-panel:not(.app-info, #property-panel) {
+    --panel-inset: 0.25rem;
+  }
+}
+@media (max-width: 519px) and (max-height: 31.25rem) {
+  .side-panel:not(.app-info, #property-panel) {
+    max-height: 38%;
+    padding-inline: 0.5rem;
+  }
+  /* Use the space beside Exit instead of covering the polygon actions. */
+  #workspace:has(#measure-actions [aria-pressed='true']:enabled) .side-panel:not(.app-info, #property-panel) {
+    bottom: var(--tool-panel-bottom, 5rem);
+    right: auto;
+    left: 0;
+    width: calc(100% - 5.25rem);
+  }
+  #workspace:has(#polygon-mode[aria-pressed='true']) .side-panel:not(.app-info, #property-panel) {
+    --tool-panel-bottom: 4.5rem;
+    max-height: clamp(5.5rem, 100% - 16.5rem, 38%);
+  }
+}
+@media (max-width: 760px) {
+  #workspace:has(.side-panel:not([hidden], .app-info, #property-panel)) .polygon-actions button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0.125rem;
+  }
+}
+@media (max-width: 519px) {
+  #workspace:has(.side-panel:not([hidden], .app-info, #property-panel)) #tool-prompt:has(#polygon-controls:not([hidden])) {
+    padding-block: 0;
+  }
+}
+@media (max-width: 380px) and (max-height: 31.25rem) {
+  #workspace:has(#measure-actions [aria-pressed='true']:enabled) .side-panel:not(.app-info, #property-panel) {
+    width: calc(100% - 4.5rem);
+  }
+}
+#workspace:has(#measure-actions [aria-pressed='true']:enabled) #section-view-info {
+  max-width: min(30rem, 100% - 7rem);
+}
+.polygon-actions {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+#tool-prompt button {
+  padding: 0.35rem;
+  font-size: 0.8125rem;
+}
+
+/* Compact actions open above the bottom controls. */
+@media (max-width: 61.99rem) {
+  #workspace {
+    --compact-toggle-width: 3.625rem;
+    --compact-menu-width: min(12rem, 100vw - 5rem);
+  }
+  #result-tools {
+    right: 0.75rem;
+  }
+  #reference-tools {
+    inset: auto calc(var(--compact-toggle-width) + 1.125rem) 1.75rem auto;
+  }
+  .compact-toggle {
+    display: block;
+    width: var(--compact-toggle-width);
+  }
+  .tool-actions {
+    position: absolute;
+    bottom: calc(100% + 0.5rem);
+    width: var(--compact-menu-width);
+    max-height: calc(100dvh - 9.5rem);
+    padding: 0.5rem;
+    overflow-y: auto;
+    pointer-events: auto;
+    background: var(--panel-background-color);
+    border-radius: var(--control-radius);
+    flex-direction: column;
+  }
+  #measure-actions {
+    right: 0;
+  }
+  #measure-toggle[aria-expanded='true'] ~ #measure-exit {
+    right: calc(var(--compact-menu-width) + 0.5rem);
+  }
+  .compact-toggle[aria-expanded='false'] + .tool-actions {
+    display: none;
+  }
+  .tool-group:has(.compact-toggle[aria-expanded='true']) {
+    z-index: 4;
+  }
+  #tool-prompt {
+    top: 4rem;
+    max-width: calc(100% - 1.5rem);
+  }
+  #workspace:has(#object-tools:not([hidden])) #tool-prompt {
+    top: 7.25rem;
+  }
+}
+@media (max-width: 61.99rem) and (max-height: 412px) {
+  /* Five 44px rows, four gaps and two insets fit in 238px at 390px. */
+  .tool-actions {
+    gap: 0.1875rem;
+    padding-block: 0.1875rem;
+  }
+}
+@media (max-width: 760px) {
+  #workspace:has(#viewer-menu[open]) #tool-prompt:has(#active-measure:not(:empty)) {
+    display: none;
+  }
+}
+@media (min-width: 761px) and (max-width: 61.99rem),
+  (min-width: 520px) and (max-width: 760px) and (max-height: 500px) {
+  #workspace:has(.side-panel:not([hidden]), #measure-toggle[aria-expanded='true']) #tool-prompt {
+    left: calc((100% - 300px) / 2);
+    max-width: calc(100% - 300px - 1rem);
+  }
+}
+@media (max-width: 380px) {
+  #workspace {
+    /* Reserve the reference buttons, three gaps and both outer margins. */
+    --compact-toggle-width: clamp(44px, 50vw - 5.375rem, 3.625rem);
+  }
+  .tool-group button {
+    padding-inline: 0.4rem;
+  }
+  #view-tools {
+    left: 0.375rem;
+  }
+  #measure-tools {
+    right: 0.375rem;
+  }
+  #reference-tools {
+    right: calc(var(--compact-toggle-width) + 0.75rem);
+  }
+}
+/* Reserve the space between the top controls and the scrolling panel. */
+@media (max-width: 760px) and (max-height: 500px) {
+  #workspace:has(.side-panel:not([hidden], .app-info, #property-panel), .compact-toggle[aria-expanded='true'], #polygon-controls:not([hidden])) #tool-prompt {
+    top: 3.5rem;
+    padding: 1px 2px;
+    gap: 0;
+    line-height: 1.08;
+    font-size: 0.8125rem;
+  }
+  #workspace #tool-prompt .polygon-actions button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0;
+    line-height: 1;
+  }
+}
+@media (max-width: 519px) and (max-height: 500px) {
+  #workspace:has(.side-panel:not([hidden]), .compact-toggle[aria-expanded='true'], #polygon-controls:not([hidden])) #tool-prompt {
+    max-width: 100%;
+  }
+  /* Two guidance lines above five 44px controls at 390px height. */
+  #workspace:has(#precision-hint:not(:empty), #section-hint:not([hidden])) .tool-actions {
+    gap: 0;
+    padding-block: 0;
+    max-height: calc(100dvh - 10.625rem);
+  }
+  #workspace:has(#polygon-controls:not([hidden])) .tool-actions {
+    max-height: max(3.5rem, 100dvh - 16rem);
+  }
+}
+@media (min-width: 520px) and (max-width: 61.99rem) {
+  #workspace:has(#view-toggle[aria-expanded='true']) #tool-prompt {
+    left: calc(50% + 7rem);
+    max-width: calc(100% - 15rem);
+  }
+}

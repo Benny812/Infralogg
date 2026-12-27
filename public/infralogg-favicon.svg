@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Infralogg</title>
+  <g fill="#bb0000" transform="translate(2 15) scale(0.078)">
+    <path d="M218 0H363L147 434H0Z"/>
+    <path d="M403 0H543L382 332H769L722 434H191Z"/>
+  </g>
+</svg>

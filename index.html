@@ -1,0 +1,301 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Infralogg-IFC</title>
+    <link rel="icon" type="image/svg+xml" href="/infralogg-favicon.svg" />
+  </head>
+  <body>
+    <svg class="symbol-definitions" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <path id="symbol-close" d="M3 3L13 13M13 3L3 13" />
+        <path id="symbol-minus" d="M2 8H14" />
+        <path id="symbol-plus" d="M2 8H14M8 2V14" />
+      </defs>
+    </svg>
+    <div id="app">
+      <input type="file" id="file-input" accept=".ifc" hidden />
+      <main id="start-page" hidden>
+        <header>
+          <img src="/infralogg-favicon.svg" width="56" height="56" alt="" />
+          <h1>InfraLogg</h1>
+        </header>
+        <section>
+          <h2 id="start-title">Öppna en IFC-modell</h2>
+          <p>Utforska modellen i 3D, granska objekt, mät avstånd och skapa tvärsnitt.</p>
+          <div class="viewer-tools">
+            <button type="button" id="open-model">Välj IFC-fil</button>
+            <button type="button" id="cancel-load" hidden>Avbryt inläsning</button>
+            <button type="button" id="retry-project" hidden>Försök igen</button>
+          </div>
+          <p>Filen behandlas lokalt i din webbläsare. Originalet lämnas oförändrat.</p>
+          <div id="load-status" aria-live="polite">
+            <span id="status"></span>
+            <span id="geometry-status" hidden></span>
+            <span id="data-status" hidden></span>
+          </div>
+          <small>Powered by <a href="https://ifclite.dev/" target="_blank" rel="noopener noreferrer">IFClite</a></small>
+        </section>
+      </main>
+      <main id="workspace" hidden>
+        <details id="viewer-menu">
+          <summary>Meny</summary>
+          <div class="viewer-tools">
+            <div role="group" aria-labelledby="current-model">
+              <strong id="current-model">Aktuell modell</strong>
+              <span id="model-name"></span>
+              <button id="replace-model" type="button">Öppna IFC-fil…</button>
+              <button id="model-info-toggle" type="button" aria-controls="model-info-panel">Modellinformation</button>
+              <button id="close-model" type="button">Stäng modell</button>
+            </div>
+            <hr>
+            <button id="about-toggle" type="button" aria-controls="about-panel">Om Infralogg</button>
+          </div>
+        </details>
+
+        <aside class="side-panel tool-panel app-info" id="model-info-panel" aria-labelledby="model-info-heading" hidden>
+          <div class="panel-heading">
+            <h2 id="model-info-heading">Modellinformation</h2>
+            <button type="button" aria-label="Stäng modellinformation"><svg class="button-symbol" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#symbol-close"/></svg></button>
+          </div>
+          <div class="app-info-content"></div>
+        </aside>
+        <aside class="side-panel tool-panel app-info" id="about-panel" aria-labelledby="about-heading" hidden>
+          <div class="panel-heading">
+            <h2 id="about-heading">Om Infralogg</h2>
+            <button type="button" aria-label="Stäng Om Infralogg"><svg class="button-symbol" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#symbol-close"/></svg></button>
+          </div>
+          <div class="app-info-content">
+            <div class="selected-heading">
+              <strong>Infralogg IFC Lite</strong>
+              <span>Version <span id="app-version"></span></span>
+            </div>
+            <p>Skrivskyddad IFC-viewer för infrastruktur och anläggning. Visa modeller, utför mätningar och undersök sektioner utan att ändra IFC-modellens innehåll.</p>
+            <p><a href="https://infralogg.se/" target="_blank" rel="noopener noreferrer">infralogg.se</a></p>
+            <h3>Lokal filhantering</h3>
+            <p>Lokala IFC- och DXF-filer behandlas i webbläsaren. Infralogg laddar inte upp modellfiler till någon server. Mätningar och sektioner ändrar inte IFC-filen.</p>
+            <h3>Tekniska komponenter</h3>
+            <ul id="app-components"></ul>
+            <h3>Licenser och källkod</h3>
+            <p>Infralogg är en applikation med öppen källkod under MPL-2.0. <span id="app-source">Källkoden för denna version har ännu inte publicerats.</span></p>
+            <p><a id="local-licenses" href="%BASE_URL%licenser.txt" target="_blank" rel="noopener noreferrer">Lokala licenstexter och tredjepartsmeddelanden</a></p>
+            <p>IFClites källkod omfattas av MPL 2.0. Versionsspecifika källhänvisningar finns i licensfilen.</p>
+            <p><a href="https://ifclite.dev/" target="_blank" rel="noopener noreferrer">IFClite</a> ·
+              <a href="https://github.com/LTplus-AG/ifc-lite" target="_blank" rel="noopener noreferrer">IFClite på GitHub</a> ·
+              <a href="https://threejs.org/" target="_blank" rel="noopener noreferrer">Three.js</a> ·
+              <a href="https://github.com/gdsestimating/dxf-parser" target="_blank" rel="noopener noreferrer">DXF Parser</a></p>
+          </div>
+        </aside>
+
+        <div class="viewer-tools tool-group" id="object-tools" role="group" aria-label="Markerat objekt" hidden>
+          <button id="property-toggle" type="button" aria-expanded="false" aria-controls="property-panel">Objektinformation</button>
+          <button id="hide-selected-toggle" type="button" disabled>Dölj valt objekt</button>
+        </div>
+        <div class="viewer-tools tool-group" id="result-tools">
+          <button id="results-toggle" class="constant-appearance" type="button" aria-expanded="false" aria-controls="measure-panel">Mätresultat</button>
+        </div>
+        <div class="viewer-tools tool-group" id="reference-tools" role="group" aria-label="Snappning och sektion">
+          <button id="snap-panel-toggle" class="constant-appearance" type="button" aria-expanded="false" aria-controls="snap-panel">Snappning</button>
+          <button id="section-toggle" class="constant-appearance" type="button" aria-expanded="false" aria-controls="section-panel">Sektion</button>
+        </div>
+        <div class="viewer-tools tool-group" id="view-tools">
+          <button id="view-toggle" class="compact-toggle" type="button" aria-expanded="false" aria-controls="view-actions">Vy</button>
+          <div class="tool-actions" id="view-actions" role="group" aria-label="Vy">
+            <button id="reset-view" type="button" disabled>Återställ vy</button>
+            <button id="show-all-toggle" type="button" disabled>Visa alla</button>
+            <button id="grid-toggle" class="constant-appearance" type="button" aria-pressed="true">Rutnät</button>
+            <button id="plan-view-toggle" class="constant-appearance" type="button" aria-pressed="false">2D vy</button>
+            <button id="background-toggle" class="constant-appearance" type="button" aria-expanded="false" aria-controls="background-panel">Bakgrund</button>
+          </div>
+        </div>
+        <div class="viewer-tools tool-group" id="measure-tools">
+          <button id="measure-toggle" class="compact-toggle" type="button" aria-expanded="false" aria-controls="measure-actions">Mät</button>
+          <div class="tool-actions" id="measure-actions" role="group" aria-label="Mätverktyg">
+            <button id="distance-mode" type="button" aria-pressed="false">Längdavstånd</button>
+            <button id="elevation-mode" type="button" aria-pressed="false">Plushöjd</button>
+            <button id="slope-mode" type="button" aria-pressed="false">Lutning</button>
+            <button id="polygon-mode" type="button" aria-pressed="false">Polygonmätning</button>
+            <button id="surface-mode" type="button" aria-pressed="false">Ytmätning</button>
+          </div>
+          <button type="button" id="measure-exit" aria-label="Avsluta mätning">Avsluta</button>
+        </div>
+        <div id="tool-prompt" class="viewer-tools">
+          <div class="measure-status" role="status">
+            <strong id="active-measure"></strong>
+            <span id="distance-hint"></span>
+          </div>
+          <p id="section-hint" class="panel-note" role="status" hidden>Horisontellt snitt · Välj en punkt eller ange höjd.</p>
+          <p id="precision-hint" role="status"></p>
+          <div id="polygon-controls" hidden>
+            <div class="polygon-actions">
+              <button id="polygon-finish" type="button" disabled>Slutför polygon</button>
+              <button id="polygon-undo" type="button" disabled>Ångra senaste punkt</button>
+              <button id="polygon-cancel" type="button" disabled>Avbryt polygon</button>
+            </div>
+          </div>
+        </div>
+        <div id="canvas-container">
+          <canvas id="viewer"></canvas>
+          <div id="precision-progress" aria-hidden="true" hidden></div>
+          <details id="section-view-info" open hidden>
+            <summary><strong id="section-view-title"></strong> · <b id="section-view-mode"></b></summary>
+            <span id="section-view-offset"></span>
+            <span id="section-view-description">Vyn visar beskuren modellgeometri i ortografisk projektion. Valda mätpunkter kan ligga bakom sektionsplanet.</span>
+            <span id="section-contour-status" role="status"></span>
+          </details>
+          <small class="viewer-credit">
+            Powered by <a href="https://ifclite.dev/" target="_blank" rel="noopener noreferrer">IFClite</a>
+          </small>
+        </div>
+        <aside
+          class="side-panel tool-panel"
+          id="property-panel"
+          hidden
+          aria-live="polite"
+          aria-label="IFC-objektinformation"
+        >
+          <div class="panel-heading">
+            <h2>Objektinformation</h2>
+            <button type="button" aria-label="Stäng objektinformation"><svg class="button-symbol" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#symbol-close"/></svg></button>
+          </div>
+          <div id="property-content"></div>
+        </aside>
+        <aside class="side-panel tool-panel" id="measure-panel" aria-labelledby="measure-heading" hidden>
+          <div class="panel-heading">
+            <h2 id="measure-heading">Mätresultat (<span id="result-count">0</span>)</h2>
+            <button type="button" id="measure-close" aria-label="Stäng mätresultat"><svg class="button-symbol" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#symbol-close"/></svg></button>
+          </div>
+          <p id="contour-measure-note" class="panel-note" hidden>Aktivera snappning mot snittkonturer för att mäta i sektionsplanet.</p>
+          <p id="measurement-source" class="panel-note">Mätunderlag: 3D-modell</p>
+          <div id="distance-results" aria-live="polite"></div>
+          <button id="distance-clear" type="button" disabled>Rensa mätningar</button>
+        </aside>
+        <aside class="side-panel tool-panel" id="snap-panel" aria-labelledby="snap-heading" hidden>
+          <div class="panel-heading">
+            <h2 id="snap-heading">Snappning</h2>
+            <button type="button" id="snap-close" aria-label="Stäng snappning"><svg class="button-symbol" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#symbol-close"/></svg></button>
+          </div>
+          <label><input id="snap-toggle" type="checkbox" checked /> Aktivera snappning</label>
+          <p id="snap-paused" class="panel-note" hidden>Snappning används inte vid ytmätning.</p>
+          <label hidden><input id="snap-contours" type="checkbox" checked /> Snappa mot snittkonturer</label>
+          <p id="snap-preview-note" class="panel-note" hidden>Polygonmätning och Ytmätning kräver 3D-modellen.</p>
+          <fieldset id="snap-options">
+            <legend>Snappningstyper</legend>
+            <label><input type="checkbox" value="point" checked /> Punkt</label>
+            <label><input type="checkbox" value="start" /> Startpunkt på linje</label>
+            <label><input type="checkbox" value="end" /> Slutpunkt på linje</label>
+            <label><input type="checkbox" value="mid" checked /> Mittpunkt på linje</label>
+            <label><input type="checkbox" value="nearest" checked /> Närmaste punkt på linje</label>
+            <label><input type="checkbox" value="surface" /> Punkt på yta</label>
+            <label><input type="checkbox" value="perpendicular" aria-describedby="snap-reference" /> Vinkelrät</label>
+            <p id="snap-reference" class="panel-note">Kan förväljas. Kräver en tidigare vald referenspunkt.</p>
+          </fieldset>
+        </aside>
+        <aside class="side-panel tool-panel" id="section-panel" aria-labelledby="section-heading" hidden>
+          <div class="panel-heading">
+            <h2 id="section-heading">Sektionsverktyg</h2>
+            <button type="button" id="section-close" aria-label="Stäng sektionsverktyg"><svg class="button-symbol" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#symbol-close"/></svg></button>
+          </div>
+          <h3 id="section-create">Skapa sektionsplan</h3>
+          <div class="info-list" role="group" aria-labelledby="section-create">
+            <button id="section-place" type="button" aria-pressed="false" disabled>Horisontellt snitt</button>
+            <button id="section-vertical" type="button" aria-pressed="false" disabled>Vertikalt snitt</button>
+          </div>
+          <h3 id="section-list-heading">Sektionsplan</h3>
+          <div id="section-list" class="info-list" role="group" aria-labelledby="section-list-heading"></div>
+          <p id="section-summary" class="panel-note" role="status">Inga sektionsplan.</p>
+          <h3 id="section-current" aria-live="polite">Nytt horisontellt snitt</h3>
+          <form id="section-form">
+            <label id="section-label" for="section-height">Lokal höjd (m)</label>
+            <p id="section-offset-note" hidden>Avstånd från ursprungsläget.</p>
+            <p id="section-datum" hidden></p>
+            <div class="section-row">
+              <input id="section-height" type="text" inputmode="decimal" required disabled />
+              <button id="section-apply" type="submit" disabled>Ange höjd</button>
+            </div>
+            <p id="section-error" class="panel-error" role="alert" hidden></p>
+          </form>
+          <div class="section-row">
+            <button id="section-down" type="button" aria-label="Sänk planet" disabled><svg class="button-symbol" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#symbol-minus"/></svg></button>
+            <select id="section-step" aria-label="Höjdsteg" disabled>
+              <option value="0.01">0,010 m</option>
+              <option value="0.1" selected>0,100 m</option>
+              <option value="0.5">0,500 m</option>
+              <option value="1">1,000 m</option>
+            </select>
+            <button id="section-up" type="button" aria-label="Höj planet" disabled><svg class="button-symbol" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#symbol-plus"/></svg></button>
+          </div>
+          <button id="section-reset" type="button" hidden>Återställ planets position</button>
+          <label><input id="section-enabled" type="checkbox" disabled /> Aktiv beskärning</label>
+          <label><input id="section-visible" type="checkbox" disabled /> Visa planet i modellen</label>
+          <label><input id="section-invert" type="checkbox" disabled /> Invertera snittriktning</label>
+          <button id="section-remove" type="button" disabled>Ta bort valt snitt</button>
+          <button id="section-remove-all" type="button" disabled>Ta bort alla snitt</button>
+          <section id="section-interval" aria-live="polite" hidden>
+            <h3>Synligt höjdintervall</h3>
+            <dl class="info-list">
+              <div><dt>Nedre höjd</dt><dd id="section-low"></dd></div>
+              <div><dt>Övre höjd</dt><dd id="section-high"></dd></div>
+              <div><dt>Höjdskillnad</dt><dd id="section-difference"></dd></div>
+            </dl>
+          </section>
+          <p id="section-warning" class="panel-note panel-error" role="alert" hidden>Planens aktuella höjder och snittriktningar lämnar inget synligt höjdintervall.</p>
+          <h3>Tvärsnittsvy</h3>
+          <p id="section-view-note" class="panel-note">Välj ett aktivt vertikalt snitt.</p>
+          <button id="section-view" type="button" aria-pressed="false" aria-describedby="section-view-note" disabled>Visa tvärsnitt</button>
+          <fieldset id="section-display" hidden>
+            <legend>Visning i tvärsnittsvy</legend>
+            <label><input type="radio" name="section-display" value="model" checked /> Modell</label>
+            <p>Visar den beskurna 3D-modellen.</p>
+            <label><input type="radio" name="section-display" value="both" /> Modell + konturer</label>
+            <p>Visar modellen tillsammans med beräknade skärningslinjer i sektionsplanet.</p>
+            <label><input type="radio" name="section-display" value="only" /> Endast konturer</label>
+            <p>Visar endast de geometriska skärningslinjerna där sektionsplanet skär modellen.</p>
+            <p id="section-contour-note" class="panel-note" hidden>Snittkonturerna beräknas från modellens triangulerade geometri. Krökta ytor kan därför vara geometriskt approximerade.</p>
+            <p id="section-contour-warning" class="panel-note panel-error" role="alert" hidden></p>
+          </fieldset>
+        </aside>
+        <aside class="side-panel tool-panel" id="background-panel" aria-labelledby="background-heading" hidden>
+          <div class="panel-heading">
+            <h2 id="background-heading">Bakgrund</h2>
+            <button type="button" id="background-close" aria-label="Stäng bakgrund"><svg class="button-symbol" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#symbol-close"/></svg></button>
+          </div>
+          <section aria-labelledby="dxf-heading">
+            <h3 id="dxf-heading">DXF-bakgrund</h3>
+            <div class="info-list">
+              <input
+                type="file"
+                id="dxf-file-input"
+                accept=".dxf,application/dxf"
+                hidden
+              />
+              <label id="dxf-coordinate-control" for="dxf-coordinate-mode">
+                Koordinatsystem för bakgrund
+                <select id="dxf-coordinate-mode">
+                  <option value="projected" disabled>Projicerat CRS (IFC)</option>
+                  <option value="local">Lokala koordinater</option>
+                </select>
+              </label>
+              <button id="dxf-load-button" type="button">Läs in DXF</button>
+              <button
+                id="dxf-toggle-button"
+                type="button"
+                aria-pressed="true"
+                disabled
+              >
+                Dölj DXF
+              </button>
+              <button id="dxf-remove-button" type="button" disabled>
+                Ta bort DXF
+              </button>
+              <span id="dxf-file-name" class="panel-note" aria-live="polite">Ingen DXF inläst</span>
+            </div>
+          </section>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
