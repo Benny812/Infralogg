@@ -1,6 +1,9 @@
 # Infralogg
 
-Infralogg is a read-only browser viewer for IFC infrastructure models, with particular attention to IFC4X3. The interface is in Swedish. The planned deployment address is **viewer.infralogg.se**. Hosting has not yet been verified.
+Infralogg is a read-only browser viewer for IFC infrastructure models, with particular attention to IFC4X3. The interface is in Swedish.
+
+The official deployment is available at [https://infralogg.se/](https://infralogg.se/).
+See the [Loopia deployment guide](deployment/loopia/README.md) for server configuration, release procedures, cache management and recovery.
 
 IFClite parses IFC data and generates geometry locally. Three.js renders the scene. The application grew from the [IFClite Three.js template](https://github.com/LTplus-AG/ifc-lite/blob/v16.0.0/packages/create-ifc-lite/src/templates/threejs.ts).
 
