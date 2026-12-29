@@ -3,7 +3,7 @@ import { preview } from 'vite';
 import { readFileSync } from 'node:fs';
 
 // Only expose the approved example alongside the production build.
-const demo = new Map(['projekt.json', 'demo-r01.ifc'].map(name => [
+const demo = new Map(['projekt.json', 'demo-r01.ifc', 'demo-r02.ifc'].map(name => [
   '/projekt/demo/' + name, readFileSync('examples/projekt/demo/' + name),
 ]));
 const server = await preview({

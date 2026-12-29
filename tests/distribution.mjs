@@ -21,6 +21,8 @@ assert.equal(files.filter(file => file.endsWith('.wasm')).length, 3);
 assert.equal(read('public/tin.svg'), read('dist/tin.svg'));
 const demo = JSON.parse(read('examples/projekt/demo/projekt.json'));
 assert.ok(demo.name.trim());
-assert.equal(demo.model, 'demo-r01.ifc');
-assert.match(read('examples/projekt/demo/' + demo.model), /ISO-10303-21;/);
+assert.equal(demo.model, 'demo-r02.ifc');
+for (const name of ['demo-r01.ifc', demo.model]) {
+  assert.match(read('examples/projekt/demo/' + name), /ISO-10303-21;/);
+}
 console.log('Distribution, licensing and demo checks passed.');

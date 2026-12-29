@@ -9,6 +9,7 @@ test-data/
 .DS_Store
 *.ifc
 !examples/projekt/demo/demo-r01.ifc
+!examples/projekt/demo/demo-r02.ifc
 *.dxf
 *.bak
 *.ifczip

@@ -1,1 +1,4 @@
 deployment/loopia/.htaccess text eol=lf
+examples/projekt/demo/demo-r01.ifc text eol=lf
+examples/projekt/demo/demo-r02.ifc text eol=lf
+examples/projekt/demo/projekt.json text eol=lf

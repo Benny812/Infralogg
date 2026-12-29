@@ -10,7 +10,7 @@ IFClite parses IFC data and generates geometry locally. Three.js renders the sce
 ## Using the viewer
 
 - Open the root page and choose a local IFC file. Local IFC and optional DXF files are processed in the browser without uploading them. The viewer leaves the original files unchanged.
-- Open a link with `?projekt=demo` to load a predefined model automatically. The application menu provides model and application information. Local IFC selection, replacement and closing are unavailable in this mode. Local DXF overlays remain available.
+- Open the [public demo](https://infralogg.se/?projekt=demo) to load `demo-r02.ifc` automatically. This synthetic terrain has a central point 3 m above the four corners. The original flat surface is preserved in `demo-r01.ifc`. The application menu provides model and application information. Local IFC selection, replacement and closing are unavailable in this mode. Local DXF overlays remain available.
 - Inspect objects, properties and classifications, switch between perspective and plan views, use the grid, measure distances, elevations, slopes and areas, or inspect sections. Snapping starts enabled. The 2D/3D button names the destination view.
 - Check coordinate systems before adding DXF data. Usable IFC georeferencing selects projected coordinates by default. This does not establish that the DXF uses that system. No general reprojection is performed.
 
@@ -26,7 +26,7 @@ npm test
 npm run demo
 ```
 
-Open [local mode](http://127.0.0.1:4198/) or the [demo project](http://127.0.0.1:4198/?projekt=demo). The loopback demo server serves the production build and the two example files separately. Stop it with Ctrl+C. For development use `npm run dev`. Use an HTTP server rather than opening the HTML file directly.
+Open [local mode](http://127.0.0.1:4198/) or the [demo project](http://127.0.0.1:4198/?projekt=demo). The loopback server serves the demo configuration and both IFC revisions separately from the production build. Stop it with Ctrl+C. For development use `npm run dev`. Use an HTTP server rather than opening the HTML file directly.
 
 ## Static deployment and revisions
 
@@ -35,7 +35,7 @@ Serve the contents of `dist/` at the HTTPS origin root. Keep project files outsi
 ```json
 {
   "name": "Infralogg – Testprojekt",
-  "model": "demo-r01.ifc"
+  "model": "demo-r02.ifc"
 }
 ```
 

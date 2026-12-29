@@ -4,7 +4,7 @@
 | --- | --- |
 | Infralogg application and build code, styles, HTML, original TIN pattern, public test scripts and project configuration including JSON | [Mozilla Public License 2.0](LICENSE). JSON needs no inline comments. Dependency metadata retains upstream terms. |
 | Original public documentation including README, AGENTS and this guide | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit Infralogg contributors, link to the source version and license and indicate changes. |
-| [Synthetic demo IFC](examples/projekt/demo/demo-r01.ifc), originally TIN_01_Basic.ifc | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Synthetic demo IFC files [r01](examples/projekt/demo/demo-r01.ifc) (originally TIN_01_Basic.ifc) and [r02](examples/projekt/demo/demo-r02.ifc), derived from r01 by adding a raised center point and retriangulating the surface | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [Infralogg logo artwork and favicon](public/infralogg-favicon.svg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). This dedication does not grant trademark rights in the Infralogg name or imply endorsement. |
 
 ## Upstream materials
