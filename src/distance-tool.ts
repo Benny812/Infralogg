@@ -264,7 +264,7 @@ export function createMeasurementTool(canvas: HTMLCanvasElement, scene: THREE.Sc
         ['3D-avstånd', formatMetres(result.spatial)],
         ['Höjdskillnad (ΔZ)', formatMetres(result.height, true)],
       ];
-      let text = rows[0][1];
+      let text = formatMetres(result.spatial);
       if (mode === 'slope-mode') {
         const values = slopeFromDistances(result);
         text = formatSlope(values.percent, '%');
